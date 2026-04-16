@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Como ser achado no Google sem gastar R$1 em anúncios — Comunidade 49</title>
+<meta name="description" content="Encontro aberto da Comunidade 49 sobre SEO e otimização para IA generativa. Dia 23/04 às 19h. Gratuito." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Como ser achado no Google sem gastar R$1 em anúncios" />
+<meta property="og:description" content="Encontro aberto da Comunidade 49. 23 de abril, 19h. Gratuito." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #8a8a8a;
+    --accent: #ff4f11;
+    --rule: #1a1a1a;
+    --rule-soft: #e5e5e0;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Geist', -apple-system, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === TOP BAR === */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .topbar .brand { font-weight: 500; }
+  .topbar .meta { color: var(--ink-soft); }
+  .topbar .meta span { color: var(--accent); }
+
+  /* === HERO === */
+  .hero {
+    padding: 80px 0 100px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: start;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 9vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    max-width: 14ch;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  h1.hero-title .num {
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 28px 18px 32px;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .hero-cta:hover {
+    background: var(--accent);
+    transform: translateX(4px);
+  }
+  .hero-cta .arrow {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  .hero-aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+    min-width: 220px;
+  }
+  .date-block {
+    font-family: var(--serif);
+    line-height: 0.9;
+  }
+  .date-block .day {
+    font-size: 120px;
+    font-weight: 400;
+    color: var(--accent);
+    display: block;
+  }
+  .date-block .month {
+    font-size: 32px;
+    font-style: italic;
+    color: var(--ink);
+    margin-top: 8px;
+    display: block;
+  }
+  .date-block .year {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    margin-top: 24px;
+    display: block;
+  }
+  .date-block .time {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* === CONTEXT SECTION === */
+  .context {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .context-quote {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+  .context-quote em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .context-body {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    padding-top: 12px;
+    max-width: 46ch;
+  }
+  .context-body p + p { margin-top: 20px; }
+  .context-body strong { color: var(--ink); font-weight: 500; }
+
+  /* === LIST SECTION === */
+  .topics {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .topic-list {
+    list-style: none;
+  }
+  .topic-list li {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--rule-soft);
+    align-items: baseline;
+    transition: padding 0.3s ease;
+  }
+  .topic-list li:last-child { border-bottom: 1px solid var(--rule-soft); }
+  .topic-list li:hover { padding-left: 16px; }
+  .topic-list .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 56px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .topic-list .text {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* === COMMUNITY === */
+  .community {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .community-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+  .community-title em { font-style: italic; color: var(--accent); }
+  .community-body {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+  .community-body p + p { margin-top: 20px; }
+  .community-body strong { color: var(--ink); font-weight: 500; }
+
+  /* === FINAL CTA === */
+  .final {
+    padding: 120px 0 100px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  .final h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 7vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    margin-bottom: 16px;
+    max-width: 16ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final h2 em { font-style: italic; color: var(--accent); }
+  .final p {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  /* === FOOTER === */
+  footer {
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* === MODAL === */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.25s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--bg);
+    width: 100%;
+    max-width: 520px;
+    padding: 56px 48px 48px;
+    position: relative;
+    animation: slideUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 20px;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--accent); }
+
+  .modal-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .modal h3 {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .modal .modal-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    padding: 14px 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .field input::placeholder { color: var(--ink-mute); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 16px;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover:not(:disabled) { background: var(--accent); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .form-error {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #c93a1a;
+    display: none;
+  }
+  .form-error.active { display: block; }
+
+  /* SUCCESS STATE */
+  .success-state { display: none; text-align: left; }
+  .success-state.active { display: block; }
+  .success-state .check {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--accent);
+    font-size: 22px;
+  }
+  .success-state h3 {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .success-state p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 860px) {
+    .container { padding: 0 20px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding: 56px 0 72px;
+    }
+    .hero-aside {
+      border-left: none;
+      border-top: 1px solid var(--rule);
+      padding-left: 0;
+      padding-top: 32px;
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .date-block .day { font-size: 88px; }
+    .date-block .month { font-size: 24px; }
+    .date-block .year, .date-block .time { margin-top: 8px; }
+
+    .context, .community {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 64px 0;
+    }
+    .topics { padding: 64px 0; }
+    .topic-list li {
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      padding: 28px 0;
+    }
+    .topic-list .num { font-size: 40px; }
+    .final { padding: 72px 0 56px; }
+    .modal { padding: 48px 28px 32px; }
+    .modal h3 { font-size: 28px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  /* Entrance animation for hero */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: reveal 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  }
+  .reveal.d1 { animation-delay: 0.1s; }
+  .reveal.d2 { animation-delay: 0.25s; }
+  .reveal.d3 { animation-delay: 0.4s; }
+  .reveal.d4 { animation-delay: 0.55s; }
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">49 — Comunidade</div>
+    <div class="meta">Encontro aberto · <span>23 abr 2026 · 19h</span></div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow reveal">Encontro aberto · gratuito</div>
+      <h1 class="hero-title reveal d1">
+        Como ser <em>achado</em> no Google sem gastar <span class="num">R$1</span> em anúncios.
+      </h1>
+      <button class="hero-cta reveal d2" onclick="openModal()">
+        Inscrever-se gratuitamente
+        <span class="arrow">→</span>
+      </button>
+    </div>
+    <aside class="hero-aside reveal d3">
+      <div class="date-block">
+        <span class="day">23</span>
+        <span class="month">abril</span>
+        <span class="year">Quinta-feira · 2026</span>
+        <span class="time">19h00 · online</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- CONTEXT -->
+  <section class="context">
+    <div class="context-quote">
+      Quem só aparece no Google quando paga, <em>some quando para de pagar.</em>
+    </div>
+    <div class="context-body">
+      <p>O CPC sobe todo trimestre. Mais da metade das buscas no Google terminam sem clique. ChatGPT, Perplexity e Gemini viraram a nova primeira página de quem decide o que comprar, contratar e ler.</p>
+      <p>Enquanto a maioria queima orçamento em leilão, alguns negócios começaram a aparecer organicamente nos dois lugares: <strong>na primeira página do Google e nas respostas das IAs.</strong></p>
+      <p>Não é sorte. É método.</p>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="topics">
+    <div class="section-label">O que você vai ver</div>
+    <ol class="topic-list">
+      <li>
+        <span class="num">01</span>
+        <span class="text">Como estruturar conteúdo que rankeia sem depender de mídia paga</span>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <span class="text">O que mudou no SEO com a chegada das IAs generativas</span>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <span class="text">Como aparecer nas respostas do ChatGPT, Perplexity e Google AI Overviews</span>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <span class="text">O que está funcionando hoje pra trazer lead orgânico — sem teoria de blog post</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community">
+    <h2 class="community-title">Sobre a <em>Comunidade 49</em></h2>
+    <div class="community-body">
+      <p>A 49 é a <strong>maior aceleradora de startups da América Latina.</strong> Nossa comunidade é normalmente fechada para fundadores e times acelerados — onde discutimos go-to-market, IA aplicada, vendas e crescimento com quem está construindo de verdade.</p>
+      <p>Esse encontro é uma porta aberta. Uma chance de entrar por dentro de um espaço que normalmente fica restrito — e levar algo prático na bagagem.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <h2>Entre no <em>jogo novo</em> da aquisição orgânica.</h2>
+    <p>23 de abril · 19h · 100% gratuito</p>
+    <button class="hero-cta" onclick="openModal()">
+      Garantir minha vaga
+      <span class="arrow">→</span>
+    </button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 49 Educação · Florianópolis</div>
+    <div>Maior aceleradora da América Latina</div>
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button>
+
+    <!-- FORM STATE -->
+    <div id="formState">
+      <div class="modal-eyebrow">Inscrição · gratuita</div>
+      <h3>Confirme sua presença.</h3>
+      <p class="modal-sub">23 de abril · 19h · online</p>
+
+      <form id="signupForm" onsubmit="handleSubmit(event)">
+        <div class="field">
+          <label for="name">Nome</label>
+          <input type="text" id="name" name="name" required placeholder="Seu nome completo" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required placeholder="seu@email.com" autocomplete="email" />
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Confirmar inscrição
+        </button>
+        <div class="form-error" id="formError">Algo deu errado. Tente novamente em instantes.</div>
+      </form>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-state" id="successState">
+      <div class="check">✓</div>
+      <h3>Inscrição confirmada.</h3>
+      <p>Você vai receber o link do encontro no seu e-mail nas próximas horas.</p>
+      <p>Nos vemos no dia <strong>23 de abril, às 19h.</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ⚠️ SUBSTITUIR: cole aqui a URL de deploy do Apps Script (passo 4 do README)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvmhcUivQazfRbTo59BK6pYIfP3nsW3mxJKFu_Ttu5MXzy4LAmKL3ePqyRZKRP1_hJrQ/exec';
+
+  function openModal() {
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('name').focus(), 300);
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+    // Reset states
+    setTimeout(() => {
+      document.getElementById('formState').style.display = 'block';
+      document.getElementById('successState').classList.remove('active');
+      document.getElementById('formError').classList.remove('active');
+      document.getElementById('signupForm').reset();
+    }, 300);
+  }
+
+  // Close on ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const btn = document.getElementById('submitBtn');
+    const errorEl = document.getElementById('formError');
+
+    errorEl.classList.remove('active');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('source', 'lp-encontro-seo-23abr');
+
+      // Form-encoded POST avoids CORS preflight in Apps Script
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: formData,
+      });
+
+      // Success: swap to success state
+      document.getElementById('formState').style.display = 'none';
+      document.getElementById('successState').classList.add('active');
+    } catch (err) {
+      console.error(err);
+      errorEl.classList.add('active');
+      btn.disabled = false;
+      btn.textContent = 'Confirmar inscrição';
+    }
+  }
+</script>
+
+</body>
+</html>
